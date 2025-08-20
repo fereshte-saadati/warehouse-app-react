@@ -1,0 +1,19 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: "vazirmatn";
+  src: url("/public/fonts/Vazirmatn-Regular.woff2") format("woff2"),
+    url("/public/fonts/Vazirmatn-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+body {
+  font-family: "vazirmatn", sans-serif;
+  background-color: #f7f8f8;
+  direction: rtl;
+  text-align: right;
+}
