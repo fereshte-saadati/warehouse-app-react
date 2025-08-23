@@ -1,0 +1,23 @@
+.pagination {
+  width: 50%;
+  margin: 20px 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.paginateItem {
+  width: 35px;
+  height: 35px;
+  border-radius: 100%;
+  margin: 10px;
+  background: none;
+  color: #8d8d8d80;
+  border: 2px solid #8d8d8d80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.paginateItem.active {
+  background: #55a3f0;
+  color: #fff;
+}
