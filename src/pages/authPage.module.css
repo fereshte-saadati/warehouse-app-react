@@ -1,0 +1,26 @@
+.formContainer {
+  width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  border-radius: 40px;
+  border: 1px solid #e4e4e4;
+}
+.formContainer img {
+  margin: 10px;
+}
+.formContainer h3 {
+  margin: 10px 10px 30px;
+  color: #282828;
+  font-size: 1.3rem;
+}
+.formContainer a {
+  color: #3a8bed;
+  font-size: 0.9rem;
+  align-self: start;
+  margin: 5px;
+  text-decoration: none;
+  padding: 5px 20px;
+}
