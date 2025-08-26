@@ -65,3 +65,8 @@
   border: none;
   background: none;
 }
+.table p {
+  text-align: center;
+  margin: 3%;
+  color: red;
+}

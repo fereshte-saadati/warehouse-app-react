@@ -1,5 +1,10 @@
+import { useProductsData } from "../hooks/queries.js";
+import ProductRow from "./productRow.jsx";
 import styles from "./productsTable.module.css";
+
 function ProductsTable() {
+  const { data = [], isLoading, error } = useProductsData();
+
   return (
     <div className={styles.tableContainer}>
       <div className={styles.top}>
@@ -17,34 +22,11 @@ function ProductsTable() {
           <div>شناسه کالا</div>
           <div></div>
         </div>
-        <div className={styles.tableRow}>
-          <div>تیشرت طرح انگولار</div>
-          <div>293</div>
-          <div>90 هزار تومان</div>
-          <div>90uf9g9h7895467g974</div>
-          <div>
-            <button>
-              <img src="/img/edit.png" alt="edit" />
-            </button>
-            <button>
-              <img src="/img/trash.png" alt="trash" />
-            </button>
-          </div>
-        </div>
-        <div className={styles.tableRow}>
-          <div>تیشرت طرح انگولار</div>
-          <div>293</div>
-          <div>90 هزار تومان</div>
-          <div>90uf9g9h7895467g974</div>
-          <div>
-            <button>
-              <img src="/img/edit.png" alt="edit" />
-            </button>
-            <button>
-              <img src="/img/trash.png" alt="trash" />
-            </button>
-          </div>
-        </div>
+        {isLoading && <p>در حال بارگذاری...</p>}
+        {error && <p>خطا در دریافت داده‌ها</p>}
+        {data.map((product) => (
+          <ProductRow key={product.id} product={product} />
+        ))}
       </div>
     </div>
   );
