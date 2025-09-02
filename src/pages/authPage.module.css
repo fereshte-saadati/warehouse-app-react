@@ -24,3 +24,6 @@
   text-decoration: none;
   padding: 5px 20px;
 }
+.formContainer p {
+  color: red;
+}

@@ -1,7 +1,25 @@
 import axios from "axios";
-const api = axios.create({ baseUrl: "http://localhost:3000" });
-api.interceptors.response.use(
-  (response) => response.data,
-  (error) => Promise.reject(error)
-);
+import { getCookie } from "../utils/cookie";
+
+const api = axios.create({
+  baseURL: "http://localhost:3000/",
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+api.interceptors.request.use((request) => {
+  const token = getCookie("token");
+
+  if (token) {
+    request.headers["Authorization"] = `Bearer ${token}`;
+  }
+
+  return request;
+});
+
+api.interceptors.response.use((response) => {
+  return response.data;
+});
+
 export default api;

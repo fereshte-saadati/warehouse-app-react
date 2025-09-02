@@ -2,18 +2,42 @@ import Form from "../components/Form";
 import { Link } from "react-router-dom";
 import registerSchema from "../schema/registerSchema";
 import styles from "../pages/authPage.module.css";
+import { useAddUser } from "../hooks/mutations";
+import { useNavigate } from "react-router-dom";
 
 const inputs = [
-  { type: "text", name: "userName", placeholder: "نام کاربری" },
-  { type: "password", name: "password", placeholder: "رمز عبور" },
-  { type: "password", name: "confirmPassword", placeholder: "تکرار رمز عبور" },
+  { id: 1, type: "text", name: "userName", placeholder: "نام کاربری" },
+  { id: 2, type: "password", name: "password", placeholder: "رمز عبور" },
+  {
+    id: 3,
+    type: "password",
+    name: "confirmPassword",
+    placeholder: "تکرار رمز عبور",
+  },
 ];
-const onSubmit = () => console.log("form submited");
+
 function RegisterPage() {
+  const { mutate, isLoading, error } = useAddUser();
+
+  const navigate = useNavigate();
+
+  const onSubmit = (formData) => {
+    const userInfo = {
+      username: formData.userName,
+      password: formData.password,
+    };
+
+    mutate(userInfo, {
+      onSuccess: () => navigate("/login"),
+      onError: (error) => console.log(error),
+    });
+  };
   return (
     <div className={styles.formContainer}>
       <img src="/img/Botostart.png" />
       <h3>فرم ثبت نام</h3>
+      {isLoading && <p>در حال ثبت...</p>}
+      {error && <p>خطا در ثبت داده‌ها</p>}
       <Form
         inputs={inputs}
         schema={registerSchema}

@@ -2,16 +2,38 @@ import Form from "../components/Form";
 import { Link } from "react-router-dom";
 import loginSchema from "../schema/loginSchema";
 import styles from "../pages/authPage.module.css";
+import { useLoginUser } from "../hooks/mutations";
+import { useNavigate } from "react-router-dom";
+import { setCookie } from "../utils/cookie";
 const inputs = [
   { type: "text", name: "userName", placeholder: "نام کاربری" },
   { type: "password", name: "password", placeholder: "رمز عبور" },
 ];
-const onSubmit = () => console.log("form submited");
 function LoginPage() {
+  const { mutate, isLoading, error } = useLoginUser();
+
+  const navigate = useNavigate();
+
+  const onSubmit = (formData) => {
+    const userInfo = {
+      username: formData.userName,
+      password: formData.password,
+    };
+
+    mutate(userInfo, {
+      onSuccess: (data) => {
+        navigate("/product");
+        setCookie("token", data.token);
+      },
+      onError: (error) => console.log(error),
+    });
+  };
   return (
     <div className={styles.formContainer}>
       <img src="/img/Botostart.png" />
       <h3>فرم ورود</h3>
+      {isLoading && <p>در حال ثبت...</p>}
+      {error && <p>خطا در ثبت داده‌ها</p>}
       <Form
         inputs={inputs}
         schema={loginSchema}

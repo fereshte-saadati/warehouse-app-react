@@ -12,7 +12,7 @@ function Form({ inputs, schema, onSubmit, button }) {
   return (
     <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
       {inputs.map((input) => (
-        <div className={styles.inputGroup}>
+        <div className={styles.inputGroup} key={input.id}>
           <input
             {...register(`${input.name}`)}
             type={input.type}
