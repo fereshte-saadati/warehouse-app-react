@@ -70,3 +70,8 @@
   margin: 3%;
   color: red;
 }
+.tableRow p {
+  position: absolute;
+  top: 10%;
+  right: 40%;
+}

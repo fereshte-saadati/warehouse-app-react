@@ -22,7 +22,7 @@ function LoginPage() {
 
     mutate(userInfo, {
       onSuccess: (data) => {
-        navigate("/product");
+        navigate("/products");
         setCookie("token", data.token);
       },
       onError: (error) => console.log(error),
