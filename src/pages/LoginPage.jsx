@@ -1,10 +1,10 @@
-import Form from "../components/Form";
 import { Link } from "react-router-dom";
 import loginSchema from "../schema/loginSchema";
 import styles from "../pages/authPage.module.css";
 import { useLoginUser } from "../hooks/mutations";
 import { useNavigate } from "react-router-dom";
 import { setCookie } from "../utils/cookie";
+import Form from "../components/Form";
 const inputs = [
   { type: "text", name: "userName", placeholder: "نام کاربری" },
   { type: "password", name: "password", placeholder: "رمز عبور" },
@@ -34,12 +34,9 @@ function LoginPage() {
       <h3>فرم ورود</h3>
       {isLoading && <p>در حال ثبت...</p>}
       {error && <p>خطا در ثبت داده‌ها</p>}
-      <Form
-        inputs={inputs}
-        schema={loginSchema}
-        onSubmit={onSubmit}
-        button="ورود"
-      />
+      <Form inputs={inputs} schema={loginSchema} onSubmit={onSubmit}>
+        <button type="submit" className={styles.blueBtn}>ورود</button>
+      </Form>
       <Link to="/register">ایجاد حساب کاربری!</Link>
     </div>
   );

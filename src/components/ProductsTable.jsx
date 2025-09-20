@@ -1,10 +1,12 @@
+import { useContext } from "react";
 import { useProductsData } from "../hooks/queries.js";
-import ProductRow from "./productRow.jsx";
+import ProductRow from "./ProductRow.jsx";
 import styles from "./productsTable.module.css";
+import { ProductContext } from "../context/productProvider.jsx";
 
 function ProductsTable() {
+  const { setShowModal } = useContext(ProductContext);
   const { data = [], isLoading, error } = useProductsData();
-
   return (
     <div className={styles.tableContainer}>
       <div className={styles.top}>
@@ -12,7 +14,7 @@ function ProductsTable() {
           <img src="/img/setting.png" alt="مدیریت کالا" />
           <h1>مدیریت کالا</h1>
         </div>
-        <button>افزودن محصول</button>
+        <button onClick={() => setShowModal("add")}>افزودن محصول</button>
       </div>
       <div className={styles.table}>
         <div className={styles.tableHeader}>

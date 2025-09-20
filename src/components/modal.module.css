@@ -1,0 +1,66 @@
+.modalBehind {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+.modalContainer {
+  position: absolute;
+  width: 472px;
+  min-height: 340px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 0 2px #ccc;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-evenly;
+  z-index: 2;
+  -webkit-border-radius: 30px;
+  -moz-border-radius: 30px;
+  -ms-border-radius: 30px;
+  -o-border-radius: 30px;
+}
+.modalContainer h2 {
+  font-weight: 400;
+  font-size: 20px;
+  color: #282828;
+  margin: 20px;
+}
+.btnContainer {
+  width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 20px;
+}
+.btnContainer button,
+.btn {
+  border-radius: 10px;
+  padding: 10px;
+  margin: auto;
+  width: 45%;
+  height: 40px;
+  border: none;
+  font-family: Vazirmatn;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+.grayBtn {
+  background: #dfdfdf;
+  color: #282828;
+}
+.redBtn {
+  background: #f43f5e;
+  color: #fff;
+}
+.blueBtn {
+  background: #55a3f0;
+  color: #fff;
+}

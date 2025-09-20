@@ -75,3 +75,6 @@
   top: 10%;
   right: 40%;
 }
+.activeRow {
+  background-color: #e4e4e4;
+}

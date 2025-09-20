@@ -1,9 +1,9 @@
-import Form from "../components/Form";
 import { Link } from "react-router-dom";
 import registerSchema from "../schema/registerSchema";
 import styles from "../pages/authPage.module.css";
 import { useAddUser } from "../hooks/mutations";
 import { useNavigate } from "react-router-dom";
+import Form from "../components/Form";
 
 const inputs = [
   { id: 1, type: "text", name: "userName", placeholder: "نام کاربری" },
@@ -38,12 +38,11 @@ function RegisterPage() {
       <h3>فرم ثبت نام</h3>
       {isLoading && <p>در حال ثبت...</p>}
       {error && <p>خطا در ثبت داده‌ها</p>}
-      <Form
-        inputs={inputs}
-        schema={registerSchema}
-        onSubmit={onSubmit}
-        button="ثبت نام"
-      />
+      <Form inputs={inputs} schema={registerSchema} onSubmit={onSubmit}>
+        <button type="submit" className={styles.blueBtn}>
+          ثبت نام
+        </button>
+      </Form>
       <Link to="/login">حساب کاربری دارید؟</Link>
     </div>
   );

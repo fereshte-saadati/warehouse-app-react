@@ -1,33 +1,37 @@
-import { useNavigate } from "react-router-dom";
-import { useDeleteUser, useEditUser } from "../hooks/mutations";
+import { useContext } from "react";
+import { ProductContext } from "../context/productProvider";
 import styles from "./productsTable.module.css";
-import { useQueryClient } from "@tanstack/react-query";
 function ProductRow({ product }) {
   const { name, quantity, price, id } = product;
-  const { mutate, isLoading, error } = useDeleteUser();
-  const queryClient = useQueryClient();
-  const editHandler = () => {
-    console.log("edit");
-  };
-  const deleteHandler = () => {
-    mutate(id, {
-      onSuccess: () => queryClient.invalidateQueries(["products"]),
-      onError: (error) => console.log(error),
-    });
+  const { setShowModal, activeRowId, setActiveRowId,setProduct } = useContext(ProductContext);
+  const modalHandler = (id, action) => {
+    setProduct(product);
+    switch (action) {
+      case "delete":
+        setShowModal("delete");
+        break;
+      case "edit":
+        setShowModal("edit");
+        break;
+      default:
+        break;
+    }
+
+    setActiveRowId(id);
   };
   return (
-    <div className={styles.tableRow}>
-      {isLoading && <p>در حال حذف...</p>}
-      {error && <p>خطا در حذف داده‌ها</p>}
+    <div
+      className={`${styles.tableRow} ${activeRowId === id && styles.activeRow}`}
+    >
       <div>{name}</div>
       <div>{quantity}</div>
       <div>{price} هزار تومان</div>
       <div>{id}</div>
       <div>
-        <button onClick={editHandler}>
+        <button onClick={() => modalHandler(id, "edit")}>
           <img src="/img/edit.png" alt="edit" />
         </button>
-        <button onClick={deleteHandler}>
+        <button onClick={() => modalHandler(id, "delete")}>
           <img src="/img/trash.png" alt="trash" />
         </button>
       </div>

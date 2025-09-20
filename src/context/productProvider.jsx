@@ -1,26 +1,19 @@
-import { createContext, useReducer } from "react";
-import { productReducer } from "./productReducer";
+import { createContext, useState } from "react";
 export const ProductContext = createContext();
 function ProductProvider({ children }) {
-  const initialState = {
-    product: { name:"", quantity:"", price:"", id:"" },
-    products: [],
-    editMode: false,
-    selectedContacts: [],
-    serverError: "",
-    modalShow: "",
-    selectedRow: "",
+  const [showModal, setShowModal] = useState("");
+  const [activeRowId, setActiveRowId] = useState("");
+  const [product, setProduct] = useState({});
+  const states = {
+    showModal,
+    setShowModal,
+    activeRowId,
+    setActiveRowId,
+    product,
+    setProduct,
   };
-  const [state, dispatch] = useReducer(productReducer, initialState);
   return (
-    <ProductContext.Provider
-      value={{
-        state,
-        dispatch,
-      }}
-    >
-      {children}
-    </ProductContext.Provider>
+    <ProductContext.Provider value={states}>{children}</ProductContext.Provider>
   );
 }
 export default ProductProvider;
