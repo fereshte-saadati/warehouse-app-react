@@ -5,8 +5,11 @@ import styles from "./productsTable.module.css";
 import { ProductContext } from "../context/productProvider.jsx";
 
 function ProductsTable() {
-  const { setShowModal } = useContext(ProductContext);
+  const { setShowModal, keyword } = useContext(ProductContext);
   const { data = [], isLoading, error } = useProductsData();
+  const filtered = data.filter((p) =>
+    p.name.toLowerCase().includes(keyword.toLowerCase())
+  );
   return (
     <div className={styles.tableContainer}>
       <div className={styles.top}>
@@ -26,7 +29,7 @@ function ProductsTable() {
         </div>
         {isLoading && <p>در حال بارگذاری...</p>}
         {error && <p>خطا در دریافت داده‌ها</p>}
-        {data.map((product) => (
+        {filtered.map((product) => (
           <ProductRow key={product.id} product={product} />
         ))}
       </div>

@@ -4,6 +4,7 @@ function ProductProvider({ children }) {
   const [showModal, setShowModal] = useState("");
   const [activeRowId, setActiveRowId] = useState("");
   const [product, setProduct] = useState({});
+  const [keyword, setKeyword]=useState("");
   const states = {
     showModal,
     setShowModal,
@@ -11,6 +12,8 @@ function ProductProvider({ children }) {
     setActiveRowId,
     product,
     setProduct,
+    keyword,
+    setKeyword
   };
   return (
     <ProductContext.Provider value={states}>{children}</ProductContext.Provider>
