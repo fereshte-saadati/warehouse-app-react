@@ -3,8 +3,9 @@ import loginSchema from "../schema/loginSchema";
 import styles from "../pages/authPage.module.css";
 import { useLoginUser } from "../hooks/mutations";
 import { useNavigate } from "react-router-dom";
-import { setCookie } from "../utils/cookie";
+import { setCookie, getCookie } from "../utils/cookie";
 import Form from "../components/Form";
+import { useEffect } from "react";
 const inputs = [
   { type: "text", name: "userName", placeholder: "نام کاربری" },
   { type: "password", name: "password", placeholder: "رمز عبور" },
@@ -13,6 +14,13 @@ function LoginPage() {
   const { mutate, isLoading, error } = useLoginUser();
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const token = getCookie("token");
+    if (token) {
+      navigate("/products");
+    }
+  }, []);
 
   const onSubmit = (formData) => {
     const userInfo = {
@@ -35,7 +43,9 @@ function LoginPage() {
       {isLoading && <p>در حال ثبت...</p>}
       {error && <p>خطا در ثبت داده‌ها</p>}
       <Form inputs={inputs} schema={loginSchema} onSubmit={onSubmit}>
-        <button type="submit" className={styles.blueBtn}>ورود</button>
+        <button type="submit" className={styles.blueBtn}>
+          ورود
+        </button>
       </Form>
       <Link to="/register">ایجاد حساب کاربری!</Link>
     </div>

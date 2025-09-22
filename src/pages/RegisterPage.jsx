@@ -3,7 +3,9 @@ import registerSchema from "../schema/registerSchema";
 import styles from "../pages/authPage.module.css";
 import { useAddUser } from "../hooks/mutations";
 import { useNavigate } from "react-router-dom";
+import { getCookie } from "../utils/cookie";
 import Form from "../components/Form";
+import { useEffect } from "react";
 
 const inputs = [
   { id: 1, type: "text", name: "userName", placeholder: "نام کاربری" },
@@ -20,6 +22,13 @@ function RegisterPage() {
   const { mutate, isLoading, error } = useAddUser();
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const token = getCookie("token");
+    if (token) {
+      navigate("/products");
+    }
+  }, []);
 
   const onSubmit = (formData) => {
     const userInfo = {

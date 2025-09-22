@@ -10,3 +10,4 @@ function getCookie(name) {
 }
 
 export { setCookie, getCookie };
+
