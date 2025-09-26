@@ -23,12 +23,12 @@ function RegisterPage() {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const token = getCookie("token");
-    if (token) {
-      navigate("/products");
-    }
-  }, []);
+  // useEffect(() => {
+  //   const token = getCookie("token");
+  //   if (token) {
+  //     navigate("/products");
+  //   }
+  // }, []);
 
   const onSubmit = (formData) => {
     const userInfo = {
@@ -42,18 +42,21 @@ function RegisterPage() {
     });
   };
   return (
+    <>
+    <h1 className={styles.header}>بوت کمپ بوتواستارت</h1>
     <div className={styles.formContainer}>
       <img src="/img/Botostart.png" />
       <h3>فرم ثبت نام</h3>
       {isLoading && <p>در حال ثبت...</p>}
       {error && <p>خطا در ثبت داده‌ها</p>}
-      <Form inputs={inputs} schema={registerSchema} onSubmit={onSubmit}>
+      <Form inputs={inputs} schema={registerSchema} onSubmit={onSubmit} key="1">
         <button type="submit" className={styles.blueBtn}>
           ثبت نام
         </button>
       </Form>
       <Link to="/login">حساب کاربری دارید؟</Link>
     </div>
+    </>
   );
 }
 

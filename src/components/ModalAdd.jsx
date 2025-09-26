@@ -12,10 +12,9 @@ const inputs = [
   { type: "text", name: "price", placeholder: "قیمت" },
 ];
 
-
 function ModalAdd() {
   const queryClient = useQueryClient();
-  const { setShowModal } = useContext(ProductContext);
+  const { setShowModal, page, keyword } = useContext(ProductContext);
   const { mutate } = useAddProduct();
 
   const onSubmit = (formData) => {
@@ -27,7 +26,7 @@ function ModalAdd() {
 
     mutate(productInfo, {
       onSuccess: () => {
-        queryClient.invalidateQueries(["products"]);
+        queryClient.invalidateQueries(["products", page, keyword]);
         setShowModal("");
       },
       onError: (error) => console.log(error),
@@ -37,7 +36,12 @@ function ModalAdd() {
     <div className={styles.modalBehind}>
       <div className={`${styles.modalContainer} ${styles.modalAdd}`}>
         <h2>ایجاد محصول جدید</h2>
-        <Form inputs={inputs} schema={productSchema} onSubmit={onSubmit} key="1">
+        <Form
+          inputs={inputs}
+          schema={productSchema}
+          onSubmit={onSubmit}
+          key="1"
+        >
           <div className={styles.btnContainer}>
             <button type="submit" className={styles.blueBtn}>
               ایجاد

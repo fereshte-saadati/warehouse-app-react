@@ -37,18 +37,21 @@ function LoginPage() {
     });
   };
   return (
-    <div className={styles.formContainer}>
-      <img src="/img/Botostart.png" />
-      <h3>فرم ورود</h3>
-      {isLoading && <p>در حال ثبت...</p>}
-      {error && <p>خطا در ثبت داده‌ها</p>}
-      <Form inputs={inputs} schema={loginSchema} onSubmit={onSubmit}>
-        <button type="submit" className={styles.blueBtn}>
-          ورود
-        </button>
-      </Form>
-      <Link to="/register">ایجاد حساب کاربری!</Link>
-    </div>
+    <>
+      <h1 className={styles.header}>بوت کمپ بوتواستارت</h1>
+      <div className={styles.formContainer}>
+        <img src="/img/Botostart.png" />
+        <h3>فرم ورود</h3>
+        {isLoading && <p>در حال ثبت...</p>}
+        {error && <p>خطا در ثبت داده‌ها</p>}
+        <Form inputs={inputs} schema={loginSchema} onSubmit={onSubmit} key="1">
+          <button type="submit" className={styles.blueBtn}>
+            ورود
+          </button>
+        </Form>
+        <Link to="/register">ایجاد حساب کاربری!</Link>
+      </div>
+    </>
   );
 }
 

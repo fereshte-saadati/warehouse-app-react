@@ -6,11 +6,12 @@ import { ProductContext } from "../context/productProvider";
 function ModalDelete() {
   const { mutate } = useDeleteProduct();
   const queryClient = useQueryClient();
-  const { setShowModal, activeRowId } = useContext(ProductContext);
+  const { setShowModal, activeRowId, page, keyword } =
+    useContext(ProductContext);
   const deleteHandler = () => {
     mutate(activeRowId, {
       onSuccess: () => {
-        queryClient.invalidateQueries(["products"]);
+        queryClient.invalidateQueries(["products", page, keyword]);
         setShowModal("");
       },
       onError: (error) => console.log(error),

@@ -31,7 +31,9 @@
   font-size: 1.1rem;
   cursor: pointer;
 }
-.blueBtn {
-  background: #55a3f0;
-  color: #fff;
+
+@media (max-width: 500px) {
+  .inputGroup input {
+    width: 280px;
+  }
 }

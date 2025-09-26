@@ -1,15 +1,16 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { useProductsData } from "../hooks/queries.js";
 import ProductRow from "./ProductRow.jsx";
 import styles from "./productsTable.module.css";
 import { ProductContext } from "../context/productProvider.jsx";
 
 function ProductsTable() {
-  const { setShowModal, keyword } = useContext(ProductContext);
-  const { data = [], isLoading, error } = useProductsData();
-  const filtered = data.filter((p) =>
-    p.name.toLowerCase().includes(keyword.toLowerCase())
-  );
+  const { setShowModal, setTotalPages } = useContext(ProductContext);
+  const { data = [], isPending, isSuccess, isError, error } = useProductsData();
+  useEffect(() => {
+    setTotalPages(data.totalPages);
+  }, [[data]]);
+
   return (
     <div className={styles.tableContainer}>
       <div className={styles.top}>
@@ -27,11 +28,13 @@ function ProductsTable() {
           <div>شناسه کالا</div>
           <div></div>
         </div>
-        {isLoading && <p>در حال بارگذاری...</p>}
-        {error && <p>خطا در دریافت داده‌ها</p>}
-        {filtered.map((product) => (
-          <ProductRow key={product.id} product={product} />
-        ))}
+        {isPending && <p>در حال بارگذاری...</p>}
+        {isError && <p>خطا: `{error.message}`</p>}
+        {isSuccess && data.products.length === 0 && (
+          <p>هیچ داده‌ای موجود نیست</p>
+        )}
+        {isSuccess &&
+          data.products?.map((p) => <ProductRow key={p.id} product={p} />)}
       </div>
     </div>
   );

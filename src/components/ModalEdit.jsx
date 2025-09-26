@@ -8,7 +8,8 @@ import Form from "./Form";
 
 function ModalEdit() {
   const queryClient = useQueryClient();
-  const { setShowModal, activeRowId, product } = useContext(ProductContext);
+  const { setShowModal, activeRowId, product, page, keyword } =
+    useContext(ProductContext);
   const { mutate } = useEditProduct();
   const inputs = [
     {
@@ -36,7 +37,7 @@ function ModalEdit() {
       { id: activeRowId, data: productInfo },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries(["products"]);
+          queryClient.invalidateQueries(["products", page, keyword]);
           setShowModal("");
         },
         onError: (error) => console.log(error),

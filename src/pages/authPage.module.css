@@ -1,10 +1,17 @@
+.header {
+  text-align: center;
+  margin: 20px auto 50px;
+  color: #282828;
+  font-size: 1.5rem;
+  padding: 15px 10px;
+}
 .formContainer {
   width: 460px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  margin: auto;
+  margin: 10px auto;
   border-radius: 40px;
   border: 1px solid #e4e4e4;
 }
@@ -14,7 +21,7 @@
 .formContainer h3 {
   margin: 10px 10px 30px;
   color: #282828;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
 }
 .formContainer a {
   color: #3a8bed;
@@ -26,4 +33,17 @@
 }
 .formContainer p {
   color: red;
+}
+.blueBtn {
+  background: #55a3f0;
+  color: #fff;
+  width: 400px !important;
+}
+@media (max-width: 500px) {
+  .formContainer {
+    width: 300px;
+  }
+  .blueBtn {
+    width: 280px !important;
+  }
 }

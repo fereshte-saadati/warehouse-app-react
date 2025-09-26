@@ -4,7 +4,10 @@ function ProductProvider({ children }) {
   const [showModal, setShowModal] = useState("");
   const [activeRowId, setActiveRowId] = useState("");
   const [product, setProduct] = useState({});
-  const [keyword, setKeyword]=useState("");
+  const [keyword, setKeyword] = useState("");
+  const [totalPages, setTotalPages] = useState(0);
+  const [page, setPage] = useState(1);
+
   const states = {
     showModal,
     setShowModal,
@@ -13,7 +16,11 @@ function ProductProvider({ children }) {
     product,
     setProduct,
     keyword,
-    setKeyword
+    setKeyword,
+    totalPages,
+    setTotalPages,
+    page,
+    setPage,
   };
   return (
     <ProductContext.Provider value={states}>{children}</ProductContext.Provider>

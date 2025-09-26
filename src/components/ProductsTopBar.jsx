@@ -18,8 +18,8 @@ function ProductsTopBar() {
       <div className={styles.admin}>
         <img src="/img/profile.png" alt="میلاد اعظمی" />
         <div>
-          <h5>میلاد اعظمی</h5>
-          <h6>مدیر</h6>
+          <h3>میلاد اعظمی</h3>
+          <h4>مدیر</h4>
         </div>
       </div>
     </div>
